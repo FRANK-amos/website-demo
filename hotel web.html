@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NBL to the world Hotel — Book Rooms & Order Meals</title>
+  <meta name="description" content="NBL Amalyris Hotel — book classy rooms and order delicious meals online." />
+  <style>
+    :root{
+      --accent:#2b6cb0; /* blue */
+      --muted:#6b7280;
+      --bg:#f7fafc;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.7);
+      --radius:14px;
+      --shadow: 0 6px 18px rgba(15,23,42,0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#eef2f7 0%,var(--bg) 100%);color:#0f172a}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;background:transparent}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;box-shadow:var(--shadow)}
+    nav a{margin-left:16px;color:var(--muted);text-decoration:none}
+    .container{max-width:1150px;margin:28px auto;padding:18px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center}
+    .hero-card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+    .hero h1{margin:0 0 8px;font-size:28px}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .cta{display:inline-block;background:linear-gradient(90deg,var(--accent),#7c3aed);color:white;padding:10px 18px;border-radius:10px;text-decoration:none}
+    .stats{display:flex;gap:12px;margin-top:12px}
+    .stat{background:var(--glass);padding:8px;border-radius:10px;font-size:13px;color:var(--muted)}
+
+    /* Right card */
+    .quick-book{display:flex;flex-direction:column;gap:10px}
+    .input,select{padding:10px;border-radius:8px;border:1px solid #e6eef7}
+    .book-btn{background:var(--accent);color:#fff;border:none;padding:10px;border-radius:8px;cursor:pointer}
+
+    /* Sections */
+    .grid-two{display:grid;grid-template-columns:1fr 420px;gap:24px;margin-top:22px}
+
+    /* Menu */
+    .menu{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .meal{background:var(--card);padding:14px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
+    .meal img{width:110px;height:80px;border-radius:10px;object-fit:cover}
+    .meal h4{margin:0 0 6px}
+    .meal p{margin:0;color:var(--muted);font-size:14px}
+    .meal .price{margin-left:auto;font-weight:700}
+    .meal button{margin-left:12px;padding:8px 10px;border-radius:8px;border:none;background:#0ea5a0;color:white;cursor:pointer}
+
+    /* Rooms */
+    .rooms{display:grid;grid-template-columns:repeat(1,1fr);gap:12px}
+    .room{display:flex;gap:12px;background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow);align-items:center}
+    .room img{width:140px;height:90px;border-radius:10px;object-fit:cover}
+    .room .meta{flex:1}
+    .room h4{margin:0}
+    .room p{margin:6px 0;color:var(--muted)}
+    .room .book{background:#f97316;color:white;border:none;padding:8px 10px;border-radius:8px;cursor:pointer}
+
+    /* Cart */
+    .cart{background:var(--card);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+    .cart h3{margin:0 0 8px}
+    .cart-list{max-height:320px;overflow:auto}
+    .cart-item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #eef2f7}
+    .cart-item img{width:56px;height:44px;border-radius:8px;object-fit:cover}
+    .cart-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .btn{padding:10px 12px;border-radius:8px;border:none;cursor:pointer}
+    .btn-outline{background:transparent;border:1px solid #cbd5e1}
+
+    /* Footer */
+    footer{padding:22px;text-align:center;color:var(--muted);margin-top:28px}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.4)}
+    .modal.open{display:flex}
+    .modal-card{background:var(--card);padding:20px;border-radius:12px;max-width:520px;width:100%;box-shadow:var(--shadow)}
+
+    /* Responsive */
+    @media(max-width:980px){.hero,.grid-two{grid-template-columns:1fr}.hero{gap:12px}.hero-card{order:2}.quick-book{order:1}}
+    @media(max-width:560px){.meal{flex-direction:column;align-items:flex-start}.meal img{width:100%;height:160px}.room{flex-direction:column;align-items:flex-start}.room img{width:100%;height:160px}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">NBB23</div>
+      <div>
+        <div style="font-weight:700">Hotel</div>
+        <div style="font-size:12px;color:var(--muted)">Class • Comfort • Cuisine</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#rooms">Rooms</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Welcome to the NBL  Hotel</h1>
+        <p>Book a classy bedroom, order delicious meals and pay securely — all from our site.</p>
+        <a class="cta" href="#rooms">Book a Room</a>
+        <div class="stats">
+          <div class="stat">4.7 ★ Guest Rating</div>
+          <div class="stat">Free Wi‑Fi • Pool • 24/7 Service</div>
+        </div>
+      </div>
+
+      <aside class="hero-card quick-book">
+        <div style="font-weight:700">Quick room search in the hotel</div>
+        <input class="input" id="checkin" type="date" />
+        <input class="input" id="checkout" type="date" />
+        <select id="roomType" class="input">
+          <option value="single" data-price="70">Single — MKW125,000 / night</option>
+          <option value="double" data-price="110">Double — MKW195,000 / night</option>
+          <option value="suite" data-price="220">Suite — MKW 350,000 / night</option>
+        </select>
+        <button class="book-btn" id="quickBookBtn">Check availability & Book</button>
+        <div style="font-size:13px;color:var(--muted);margin-top:8px">Payments on this demo are simulated.</div>
+      </aside>
+    </section>
+
+    <section class="grid-two" style="margin-top:18px">
+      <div>
+        <div id="rooms" class="hero-card">
+          <h2>Book a room</h2>
+          <p style="color:var(--muted);margin-top:6px">Choose from stylish rooms designed for comfort.</p>
+          <div class="rooms" style="margin-top:12px">
+            <div class="room" data-type="single" data-price="70">
+              <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=60" alt="single room">
+              <div class="meta">
+                <h4>Single Room</h4>
+                <p>Comfortable single bed room — ideal for solo travellers.</p>
+                <div style="font-weight:700">MKW125,000 / night</div>
+              </div>
+              <div>
+                <button class="book" data-type="single">Book</button>
+              </div>
+            </div>
+
+            <div class="room" data-type="double" data-price="110">
+              <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=60" alt="double room">
+              <div class="meta">
+                <h4>Double Room</h4>
+                <p>Spacious double room with a great view.</p>
+                <div style="font-weight:700">MKW350,000 / night</div>
+              </div>
+              <div>
+                <button class="book" data-type="double">Book</button>
+              </div>
+            </div>
+
+            <div class="room" data-type="suite" data-price="220">
+              <img src="https://images.unsplash.com/photo-1505691723518-36a0f1d43b1a?auto=format&fit=crop&w=900&q=60" alt="suite">
+              <div class="meta">
+                <h4>Executive Suite</h4>
+                <p>Large suite with living area, perfect for special stays.</p>
+                <div style="font-weight:700">MKW700,000 / night</div>
+              </div>
+              <div>
+                <button class="book" data-type="suite">Book</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="menu" class="hero-card" style="margin-top:18px">
+          <h2>Order Meals</h2>
+          <p style="color:var(--muted);margin-top:6px">Browse our chef's selection and add meals to your order.</p>
+
+          <div class="menu" style="margin-top:12px">
+            <!-- Meal 1 -->
+            <div class="meal" data-id="m1" data-name="Grilled Salmon" data-price="18">
+              <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=800&q=60" alt="grilled salmon">
+              <div>
+                <h4>Grilled Salmon</h4>
+                <p>With lemon butter sauce & seasonal veggies.</p>
+              </div>
+              <div class="price">MKW25,000</div>
+              <button class="add">Add to cart-list</button>
+            </div>
+
+            <!-- Meal 2 -->
+            <div class="meal" data-id="m2" data-name="Classic Burger" data-price="12">
+              <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=60" alt="burger">
+              <div>
+                <h4>Classic Burger</h4>
+                <p>Beef patty, cheddar cheese, fries on the side.</p>
+              </div>
+              <div class="price">MKW15,500</div>
+              <button class="add">Add to cart-list</button>
+            </div>
+
+            <!-- Meal 3 -->
+            <div class="meal" data-id="m3" data-name="Vegan Bowl" data-price="10">
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=60" alt="vegan bowl">
+              <div>
+                <h4>Vegan Bowl</h4>
+                <p>Quinoa, roasted veggies, avocado, and tahini.</p>
+              </div>
+              <div class="price">MKW10,000</div>
+              <button class="add">Add to cart-list</button>
+            </div>
+
+            <!-- Meal 4 -->
+            <div class="meal" data-id="m4" data-name="Chocolate Lava Cake" data-price="7">
+              <img src="https://images.unsplash.com/photo-1601924638867-3ec5d93e1c30?auto=format&fit=crop&w=800&q=60" alt="dessert">
+              <div>
+                <h4>Chocolate Lava Cake</h4>
+                <p>Warm cake with a gooey centre.</p>
+              </div>
+              <div class="price">MKW8,000</div>
+              <button class="add">Add to cart-list</button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right column: cart and checkout -->
+      <aside>
+        <div class="cart">
+          <h3>Your Order</h3>
+          <div class="cart-list" id="cartList">
+            <div style="color:var(--muted);">No items yet — add meals from the menu.</div>
+          </div>
+
+          <div class="cart-actions">
+            <div>
+              <strong>Total: MKW<span id="cartTotal">0</span></strong>
+            </div>
+            <div>
+              <button class="btn btn-outline" id="clearCart">Clear</button>
+              <button class="btn" id="checkoutBtn" style="background:linear-gradient(90deg,var(--accent),#7c3aed);color:white;margin-left:8px">Checkout</button>
+            </div>
+          </div>
+
+          <hr style="margin:12px 0;border:none;border-top:1px dashed #eef2f7">
+          <div style="font-size:13px;color:var(--muted)"><strong>Need a room?</strong> Use the booking panel above or choose a room from the list.</div>
+        </div>
+      </aside>
+    </section>
+
+    <footer id="contact">NBB23 Hotel — Demo site • Payments are simulated for this demo.</footer>
+
+  </main>
+
+  <!-- Modals -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card">
+      <h3>Checkout — Pay for your order</h3>
+      <div style="color:var(--muted);font-size:14px;margin-top:6px">Enter card details (demo only). No real payment is processed.</div>
+      <div style="margin-top:12px">
+        <input class="input" id="cardName" placeholder="Name on card" />
+        <input class="input" id="cardNumber" placeholder="Card number (xxxx xxxx xxxx xxxx)" style="margin-top:8px" />
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input class="input" id="cardExp" placeholder="MM/YY" />
+          <input class="input" id="cardCvc" placeholder="CVC" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+          <button class="btn btn-outline" id="cancelPay">Cancel</button>
+          <button class="btn" id="payNow" style="background:linear-gradient(90deg,var(--accent),#7c3aed);color:white">Pay $<span id="modalTotal">0</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="bookingModal">
+    <div class="modal-card">
+      <h3>Complete Booking</h3>
+      <div style="color:var(--muted);font-size:14px;margin-top:6px">Confirm booking details below.</div>
+      <div style="margin-top:12px">
+        <div style="display:flex;gap:8px">
+          <input class="input" id="guestName" placeholder="Guest full name" />
+          <input class="input" id="guestEmail" placeholder="Email" />
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <div style="flex:1">
+            <label style="font-size:13px;color:var(--muted)">Room</label>
+            <input class="input" id="confirmRoom" readonly />
+          </div>
+          <div style="width:120px">
+            <label style="font-size:13px;color:var(--muted)">Nights</label>
+            <input class="input" id="confirmNights" readonly />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+          <button class="btn btn-outline" id="cancelBooking">abort Booking</button>
+          <button class="btn" id="confirmBooking" style="background:#f97316;color:white">Confirm & Pay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="messageModal">
+    <div class="modal-card" id="messageCard">
+      <h3 id="messageTitle">Success</h3>
+      <p id="messageBody"></p>
+      <div style="display:flex;justify-content:flex-end">
+        <button class="btn btn-outline" id="closeMessage">Close</button>
+      </div>
+    </div>
+  </div>
+   <script>
+    // Simple site logic for demo ordering and booking
+    const cart = [];
+    const cartList = document.getElementById('cartList');
+    const cartTotal = document.getElementById('cartTotal');
+
+    function formatCurrency(n){ return Number(n).toFixed(2); }
+
+    function renderCart(){
+      cartList.innerHTML = '';
+      if(cart.length===0){ cartList.innerHTML = '<div style="color:var(--muted)">No items yet — add meals from the menu.</div>'; cartTotal.textContent='0'; return; }
+      let total=0;
+      cart.forEach((it,idx)=>{
+        total+=it.price*it.qty;
+        const div = document.createElement('div'); div.className='cart-item';
+        div.innerHTML = `<img src="${it.img}" alt="${it.name}"> <div style="flex:1"><strong>${it.name}</strong><div style="color:var(--muted);font-size:13px">Qty: ${it.qty}</div></div><div style="font-weight:700">$${formatCurrency(it.price*it.qty)}</div>`;
+        cartList.appendChild(div);
+      });
+      cartTotal.textContent = formatCurrency(total);
+    }
+
+    // Add buttons
+    document.querySelectorAll('.meal .add').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const meal = btn.closest('.meal');
+        const id = meal.dataset.id;
+        const name = meal.dataset.name;
+        const price = Number(meal.dataset.price);
+        const img = meal.querySelector('img').src;
+        const existing = cart.find(x=>x.id===id);
+        if(existing){ existing.qty++; } else { cart.push({id,name,price,qty:1,img}); }
+        renderCart();
+      });
+    });
+
+    document.getElementById('clearCart').addEventListener('click',()=>{ cart.length=0; renderCart(); });
+
+    // Checkout modal
+    const checkoutModal = document.getElementById('checkoutModal');
+    const bookingModal = document.getElementById('bookingModal');
+    const messageModal = document.getElementById('messageModal');
+
+    document.getElementById('checkoutBtn').addEventListener('click',()=>{
+      const total = Number(cartTotal.textContent);
+      if(total===0){ showMessage('Empty order','Please add items to your order before checkout.'); return; }
+      document.getElementById('modalTotal').textContent = formatCurrency(total);
+      checkoutModal.classList.add('open');
+    });
+    document.getElementById('cancelPay').addEventListener('click',()=>checkoutModal.classList.remove('open'));
+
+    document.getElementById('payNow').addEventListener('click',()=>{
+      // Simulate payment validation
+      const name = document.getElementById('cardName').value.trim();
+      const card = document.getElementById('cardNumber').value.replace(/\s+/g,'');
+      if(!name || card.length<12){ alert('Please enter demo card details (any values).'); return; }
+      checkoutModal.classList.remove('open');
+
+      // Simulate processing
+      setTimeout(()=>{
+        cart.length=0; renderCart();
+        showMessage('Payment Successful', `Thank you ${name}! Your meal order has been placed and will be delivered to your room or for pickup.`);
+        // clear fields
+        document.getElementById('cardName').value='';
+        document.getElementById('cardNumber').value='';
+        document.getElementById('cardExp').value='';
+        document.getElementById('cardCvc').value='';
+      },800);
+    });
+
+    // Quick room booking
+    function nightsBetween(a,b){
+      const d1 = new Date(a); const d2 = new Date(b);
+      if(isNaN(d1)||isNaN(d2)) return 0;
+      const diff = (d2 - d1)/(1000*60*60*24);
+      return Math.max(0, Math.floor(diff));
+    }
+
+    document.getElementById('quickBookBtn').addEventListener('click',()=>{
+      const ci = document.getElementById('checkin').value;
+      const co = document.getElementById('checkout').value;
+      const rt = document.getElementById('roomType');
+      const type = rt.value;
+      const price = Number(rt.options[rt.selectedIndex].dataset.price);
+      const nights = nightsBetween(ci,co);
+      if(!ci || !co || nights<=0){ showMessage('Invalid dates','Please select valid check-in and check-out dates.'); return; }
+      // prefill booking modal
+      document.getElementById('confirmRoom').value = `${type.charAt(0).toUpperCase()+type.slice(1)} — $${price}/night`;
+      document.getElementById('confirmNights').value = nights;
+      bookingModal.classList.add('open');
+    });
+
+    // Room list buttons
+    document.querySelectorAll('.room .book').forEach(b=>{
+      b.addEventListener('click',()=>{
+        const parent = b.closest('.room');
+        const type = parent.dataset.type; const price = parent.dataset.price;
+        // open booking modal with defaults
+        document.getElementById('confirmRoom').value = `${type.charAt(0).toUpperCase()+type.slice(1)} — $${price}/night`;
+        document.getElementById('confirmNights').value = 1;
+        bookingModal.classList.add('open');
+      });
+    });
+
+    document.getElementById('cancelBooking').addEventListener('click',()=>bookingModal.classList.remove('open'));
+
+    document.getElementById('confirmBooking').addEventListener('click',()=>{
+      const name = document.getElementById('guestName').value.trim();
+      const email = document.getElementById('guestEmail').value.trim();
+      const room = document.getElementById('confirmRoom').value;
+      const nights = Number(document.getElementById('confirmNights').value)||1;
+      if(!name || !email){ alert('Please enter your name and email for booking.'); return; }
+      bookingModal.classList.remove('open');
+      // simulate booking
+      setTimeout(()=>{
+        const ref = 'AH-'+Math.random().toString(36).substring(2,9).toUpperCase();
+        showMessage('Booking Confirmed', `Thanks ${name}! Your booking for ${room} (${nights} night(s)) is confirmed. Reference: ${ref}. A confirmation has been sent to ${email}.`);
+        // clear
+        document.getElementById('guestName').value=''; document.getElementById('guestEmail').value='';
+      },700);
+    });
+
+    // Message modal
+    function showMessage(title, body){
+      document.getElementById('messageTitle').textContent = title;
+      document.getElementById('messageBody').textContent = body;
+      messageModal.classList.add('open');
+    }
+    document.getElementById('closeMessage').addEventListener('click',()=>messageModal.classList.remove('open'));
+
+    // Close modals on outside click
+    document.querySelectorAll('.modal').forEach(m=>{
+      m.addEventListener('click',(e)=>{ if(e.target===m) m.classList.remove('open'); });
+    });
+
+    // Initial render
+    renderCart();
+
+    // Small UX: format card number input with spaces
+    const cardInput = document.getElementById('cardNumber');
+    cardInput.addEventListener('input', (e)=>{
+      let v = e.target.value.replace(/\D/g,'').slice(0,16);
+      v = v.replace(/(\d{4})(?=\d)/g,'$1 ');
+      e.target.value = v;
+    });
+
+  </script>
+</body>
+</html>
+
+
+ 
